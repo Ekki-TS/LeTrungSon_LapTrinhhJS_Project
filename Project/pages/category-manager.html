@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh mục</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/category-manager.css">
+</head>
+
+<body>
+
+    <div class="layout">
+        <div class="sidebar">
+            <div class="logo">
+                <img src="../icons/Ecommerce.png">
+                Ecommerce
+            </div>
+
+            <ul class="menu">
+                <li data-page="statitics.html">
+                    <img src="../icons/Statistical.png">
+                    Thống kê
+                </li>
+                <li data-page="category-manager.html" class="active">
+                    <img src="../icons/Category.png" class="icon default">
+                    <img src="../icons/Category.png" class="icon hover">
+                    Danh mục
+                </li>
+                <li data-page="product-manager.html">
+                    <img src="../icons/Icon.png" class="icon default">
+                    <img src="../icons/markicon.png" class="icon hover">
+                    Sản phẩm
+                </li>
+            </ul>
+        </div>
+
+        <main class="main">
+            <div class="header">
+                <div class="header-right">
+                    <img class="img-bell" src="../icons/Notification.png">
+                    <div class="avatar-box">
+                        <img src="../images/avatar.png" class="avatar" id="avatarBtn">
+                        <div class="dropdown" id="dropdownMenu">
+                            <button id="logoutBtn" class="logout-btn">
+                                <img src="../icons/logout.png">
+                                Log out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="topbar">
+                <h2>Danh mục</h2>
+                <button type="button" class="btn primary" onclick="openModal('addModal')">Thêm mới danh mục</button>
+            </div>
+
+            <div class="filter">
+                <select id="filterStatus">
+                    <option value="" disabled selected hidden>Lọc theo trạng thái</option>
+                    <option value="all">Tất cả</option>
+                    <option value="active">Đang hoạt động</option>
+                    <option value="stop">Ngừng hoạt động</option>
+                </select>
+
+                <div class="search-box">
+                    <input id="searchInput" type="text" placeholder="Tìm kiếm danh mục theo tên">
+                    <img src="../icons/magnifying-glass-solid.png">
+                </div>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th onclick="toggleSort(this)">
+                            <div class="th-content">
+                                Mã danh mục
+                                <img src="../icons/down_arrow.png" class="sort-icon">
+                            </div>
+                        </th>
+
+                        <th onclick="toggleSort(this)">
+                            <div class="th-content">
+                                Tên danh mục
+                                <img src="../icons/down_arrow.png" class="sort-icon">
+                            </div>
+                        </th>
+
+                        <th>
+                            <div class="th-content">Trạng thái</div>
+                        </th>
+
+                        <th>
+                            <div class="th-content">Chức năng</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="categoryTable"></tbody>
+            </table>
+
+            <div class="pagination"></div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="addModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Thêm mới danh mục</h3>
+                <span class="close" onclick="closeModal()">×</span>
+            </div>
+            <div class="modal-body">
+                <label>Mã danh mục *</label>
+                <input type="text" id="addId" class="input" placeholder="Ví dụ: DM001">
+                <span id="addIdError" class="error-text"></span>
+
+                <label>Tên danh mục *</label>
+                <input type="text" id="addName" class="input" placeholder="Nhập tên danh mục">
+                <span id="addNameError" class="error-text"></span>
+
+                <label>Trạng thái</label>
+                <div class="radio-group">
+                    <label class="custom-radio">
+                        <input type="radio" name="addStatus" value="active" checked>
+                        <span class="checkmark"></span>
+                        <span>Đang hoạt động</span>
+                    </label>
+                    <label class="custom-radio">
+                        <input type="radio" name="addStatus" value="stop">
+                        <span class="checkmark"></span>
+                        <span>Ngừng hoạt động</span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn cancel">Huỷ</button>
+                <button type="button" class="btn primary" onclick="addCategory()">Thêm</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Cập nhật danh mục</h3>
+                <span class="close" onclick="closeModal()">×</span>
+            </div>
+            <div class="modal-body">
+                <label>Mã danh mục</label>
+                <input type="text" class="input" disabled>
+
+                <label>Tên danh mục</label>
+                <input type="text" class="input">
+
+                <label>Trạng thái</label>
+                <div class="radio-group">
+                    <label class="custom-radio">
+                        <input type="radio" name="editStatus" value="active">
+                        <span class="checkmark"></span>
+                        <span>Đang hoạt động</span>
+                    </label>
+                    <label class="custom-radio">
+                        <input type="radio" name="editStatus" value="stop">
+                        <span class="checkmark"></span>
+                        <span>Ngừng hoạt động</span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn cancel">Huỷ</button>
+                <button type="button" class="btn primary">Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" style="position: fixed; top: 20px; right: 20px; z-index: 10000;"></div>
+
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal" style="width: 400px; text-align: center;">
+            <div id="confirmIcon"></div>
+            <h3 id="confirmTitle" style="margin-top: 15px;">Xác nhận</h3>
+            <p id="confirmMessage" style="color: #667085; margin: 10px 0 20px;"></p>
+            <div class="modal-footer" style="justify-content: center; border-top: none;">
+                <button type="button" class="btn cancel" id="btnConfirmCancel">Hủy</button>
+                <button type="button" class="btn primary" id="btnConfirmOk">Xác nhận</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/category-manager.js"></script>
+</body>
+
+</html>

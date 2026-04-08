@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý sản phẩm</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/product-manager.css">
+</head>
+
+<body>
+    <div class="layout">
+        <div class="sidebar">
+            <div class="logo">
+                <img src="../icons/Ecommerce.png">
+                Ecommerce
+            </div>
+            <ul class="menu">
+                <li class="sidebar-item" data-page="statitics.html">
+                    <img src="../icons/Statistical.png"> Thống kê
+                </li>
+                <li class="sidebar-item" data-page="category-manager.html">
+                    <img src="../icons/danhmucnomark.png" class="icon default">
+                    <img src="../icons/Category.png" class="icon hover">
+                    Danh mục
+                </li>
+                <li class="sidebar-item active" data-page="product-manager">
+                    <img src="../icons/markicon.png"> Sản phẩm
+                </li>
+            </ul>
+        </div>
+
+        <main class="main">
+            <div class="header">
+                <div class="header-right">
+                    <img class="img-bell" src="../icons/Notification.png">
+                    <div class="avatar-box">
+                        <img src="../images/avatar.png" class="avatar" id="avatarBtn"
+                            onclick="document.getElementById('dropdownMenu').classList.toggle('show')">
+                        <div class="dropdown" id="dropdownMenu">
+                            <button id="logoutBtn" class="logout-btn">
+                                <img src="../icons/logout.png"> Log out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="topbar">
+                <h2>Sản phẩm</h2>
+                <button type="button" class="btn primary" onclick="openModal('addModal')">Thêm mới sản phẩm</button>
+            </div>
+
+            <div class="filter">
+                <select id="filterCategory">
+                    <option value="all">Tất cả danh mục</option>
+                </select>
+
+                <select id="filterStatus">
+                    <option value="" disabled selected hidden>Chọn trạng thái</option>
+                    <option value="all">Tất cả trạng thái</option>
+                    <option value="active">Đang hoạt động</option>
+                    <option value="stop">Ngừng hoạt động</option>
+                </select>
+
+                <div class="search-box">
+                    <input id="searchInput" type="text" placeholder="Tìm kiếm sản phẩm theo tên">
+                    <img src="../icons/magnifying-glass-solid.png">
+                </div>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Mã sản phẩm</th>
+                        <th onclick="toggleSort(this)">
+                            <div class="th-content">
+                                Tên sản phẩm
+                                <img src="../icons/down_arrow.png" class="sort-icon">
+                            </div>
+                        </th>
+
+                        <th onclick="toggleSort(this)">
+                            <div class="th-content">
+                                Giá
+                                <img src="../icons/down_arrow.png" class="sort-icon">
+                            </div>
+                        </th>
+                        <th>Số lượng</th>
+                        <th>Giảm giá</th>
+                        <th>Trạng thái</th>
+                        <th>Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody id="productTable"></tbody>
+            </table>
+
+            <div class="pagination"></div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="addModal">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3>Thêm mới sản phẩm</h3>
+                <span class="close" onclick="closeModal('addModal')">×</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Mã sản phẩm <span class="required">*</span></label>
+                        <input type="text" id="addId" class="form-control">
+                        <span id="addIdError" class="error-text"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Tên sản phẩm <span class="required">*</span></label>
+                        <input type="text" id="addName" class="form-control">
+                        <span id="addNameError" class="error-text"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Danh mục</label>
+                        <select id="addCategory" class="form-control"></select>
+                        <span id="addCategoryError" class="error-text"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Trạng thái</label>
+                        <div class="status-group">
+                            <label><input type="radio" name="addStatus" value="active" checked> Hoạt động</label>
+                            <label><input type="radio" name="addStatus" value="stop"> Ngừng</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row col-3">
+                    <div class="form-group">
+                        <label>Số lượng</label>
+                        <input type="number" id="addQuantity" class="form-control" value="0">
+                        <span id="addQuantityError" class="error-text"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Giá (đ)</label>
+                        <input type="number" id="addPrice" class="form-control">
+                        <span id="addPriceError" class="error-text"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Giảm giá (%)</label>
+                        <input type="number" id="addDiscount" class="form-control" value="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Hình ảnh (URL)</label>
+                    <input type="text" id="addImage" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Mô tả</label>
+                    <textarea id="addDetails" class="form-control" rows="2"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn cancel" onclick="closeModal('addModal')">Hủy</button>
+                <button type="button" class="btn primary" id="btnAddProduct">Thêm</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="editModal">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3>Cập nhật sản phẩm</h3>
+                <span class="close" onclick="closeModal('editModal')">×</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Mã sản phẩm</label>
+                        <input type="text" id="editId" class="form-control" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>Tên sản phẩm <span class="required">*</span></label>
+                        <input type="text" id="editName" class="form-control">
+                        <span id="editNameError" class="error-text"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Danh mục</label>
+                        <select id="editCategory" class="form-control"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Trạng thái</label>
+                        <div class="status-group">
+                            <label><input type="radio" name="editStatus" value="active"> Hoạt động</label>
+                            <label><input type="radio" name="editStatus" value="stop"> Ngừng</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row col-3">
+                    <div class="form-group">
+                        <label>Số lượng</label>
+                        <input type="number" id="editQuantity" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Giá</label>
+                        <input type="number" id="editPrice" class="form-control">
+                        <span id="editPriceError" class="error-text"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Giảm giá (%)</label>
+                        <input type="number" id="editDiscount" class="form-control">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Hình ảnh</label>
+                    <input type="text" id="editImage" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Mô tả</label>
+                    <textarea id="editDetails" class="form-control" rows="2"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn cancel" onclick="closeModal('editModal')">Hủy</button>
+                <button class="btn primary" onclick="saveEdit()">Cập nhật</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirmModal" class="modal-overlay">
+        <div class="modal" id="confirmBox">
+            <div id="confirmIcon"></div>
+
+            <h2 id="confirmTitle"></h2>
+
+            <p id="confirmMessage"></p>
+
+            <div class="modal-footer">
+                <button id="btnConfirmCancel" class="btn btn-cancel">Hủy</button>
+                <button id="btnConfirmOk" class="btn">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/product-manager.js"></script>
+    <div id="toast-container"></div>
+</body>
+
+</html>

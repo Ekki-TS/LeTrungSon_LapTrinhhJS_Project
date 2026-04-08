@@ -1,0 +1,606 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #fff;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 240px;
+    background: #F6F8F9;
+    padding: 20px;
+    border-right: 1px solid #eee;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    font-size: 18px;
+}
+
+.logo img {
+    width: 20px;
+}
+
+.menu {
+    list-style: none;
+}
+
+.menu li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.menu li:hover {
+    background: #e6f0ff;
+    color: #2f6fed;
+}
+
+.menu li.active {
+    background: #D7EDFF;
+    color: #0E73F6;
+}
+
+.icon {
+    width: 18px;
+}
+
+.menu .hover {
+    display: none;
+}
+
+.menu li:hover .default {
+    display: none;
+}
+
+.menu li:hover .hover {
+    display: inline;
+}
+
+/* HEADER & MAIN */
+.main {
+    flex: 1;
+    padding: 20px 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.img-bell {
+    height: 18px; 
+    width: 16px;
+}
+
+.avatar-box {
+    position: relative;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.divider {
+    height: 1px;
+    background: #E5E9EB;
+    margin: 0 -30px 20px -30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* DROPDOWN LOGOUT */
+.dropdown {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    width: 240px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px 0;
+    display: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.dropdown.show {
+    display: block !important;
+}
+
+.logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    background: transparent;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.logout-btn:hover {
+    background: #f5f5f5;
+}
+
+/* BUTTONS */
+.btn {
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 10px 16px;
+    border: none;
+    transition: 0.2s;
+    font-size: 14px;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn.primary {
+    background: #007AFF;
+    color: #fff;
+}
+
+.btn.danger {
+    background: #DC2626;
+    color: white;
+}
+
+.btn.cancel {
+    border: 1px solid #E4E4E7;
+    background: #fff;
+    color: black;
+}
+
+/* FILTER & SEARCH */
+.filter {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.filter select {
+    height: 36px;
+    padding: 0 40px 0 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: #fff url("../icons/downselect.png") no-repeat right 10px center;
+    background-size: 10px 6px;
+    font-size: 14px;
+    cursor: pointer;
+    appearance: none;
+}
+
+.search-box {
+    position: relative;
+}
+
+.filter input {
+    height: 36px;
+    padding: 0 35px 0 12px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    width: 260px;
+    font-size: 14px;
+}
+
+.search-box img {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    opacity: 0.6;
+}
+
+.filter select:focus,
+.filter input:focus {
+    outline: none;
+    border-color: #007AFF;
+}
+
+/* TABLE */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table thead {
+    background: #F9FAFB;
+}
+
+.table th {
+    padding: 12px; 
+    color: #667085;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    background: #F9FAFB;
+    vertical-align: middle;
+    /* Căn giữa theo chiều dọc */
+    white-space: nowrap;
+    /* Không cho chữ xuống dòng làm lệch hàng */
+}
+
+.table td {
+    padding: 16px 40px 16px 16px;
+    font-size: 14px;
+}
+
+.table th {
+    padding-right: 130px; 
+    color: #667085;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    font-size: 14px; 
+}
+
+.table tbody tr {
+    border-bottom: 1px solid #EAECF0;
+}
+
+.table tbody tr:hover {
+    background: #f9fafb;
+}
+
+.th-content {
+    display: inline-flex;
+    /* Thay vì flex để không chiếm hết chiều ngang th */
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    width: 100%;
+    /* Để vùng click bao phủ hết cell */
+}
+
+.sort-icon {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    /* Không cho icon bị bóp méo */
+    opacity: 0.3;
+    /* Để mờ khi chưa active */
+    transition: 0.3s;
+}
+
+th.active .sort-icon {
+    transform: rotate(180deg);
+    opacity: 1;
+}
+
+.table th:last-child,
+.table td:last-child {
+    text-align: right;
+    /* Căn phải cho đẹp mắt */
+    width: 120px;
+    /* Cố định độ rộng cột hành động */
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.actions img {
+    width: 28px;
+    /* Giảm nhẹ size icon để tinh tế hơn */
+    height: 28px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.actions img:hover {
+    transform: scale(1.1);
+}
+
+/* STATUS BADGES */
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.status.active {
+    background: #ECFDF3;
+    color: #027A48;
+}
+
+.status.active::before {
+    background: #12B76A;
+}
+
+.status.stop {
+    background: #FEF2F2;
+    color: #B91C1C;
+}
+
+.status.stop::before {
+    background: #EF4444;
+}
+
+/* PAGINATION */
+.pagination {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.page-btn,
+.page-arrow {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #E4E7EB;
+    background: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4B5563;
+    transition: 0.2s;
+}
+
+.page-btn:hover,
+.page-arrow:hover:not(:disabled) {
+    background: #007AFF;
+    color: #fff;
+    border-color: #007AFF;
+}
+
+.page-btn.active {
+    background: #007AFF;
+    color: #fff;
+    border-color: #007AFF;
+}
+
+.page-arrow:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* MODALS */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.modal {
+    width: 700px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.close {
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.modal-body {
+    margin-top: 15px;
+}
+
+.modal-body label {
+    color: #344054;
+    margin-top: 12px;
+    font-weight: 500;
+    display: block;
+}
+
+.input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #D0D5DD;
+    border-radius: 6px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #007AFF;
+}
+
+.radio-group {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    margin: 10px 0 20px;
+}
+
+.custom-radio {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.custom-radio input {
+    display: none;
+}
+
+.checkmark {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #D0D5DD;
+    border-radius: 50%;
+    position: relative;
+    display: inline-block;
+}
+
+.custom-radio input:checked+.checkmark {
+    background: #1677FF;
+    border-color: #1677FF;
+}
+
+.custom-radio input:checked+.checkmark::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: url("../icons/check.png") no-repeat center;
+    background-size: contain;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.modal-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
+
+/* CUSTOM CONFIRM MODAL */
+#confirmIcon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.icon-danger {
+    background: #FEF2F2;
+    color: #EF4444;
+    border: 8px solid #FFF1F0;
+}
+
+/* TOAST NOTIFICATION */
+.toast-success {
+    background: #2D3748;
+    color: white;
+    padding: 16px 24px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin-bottom: 10px;
+    animation: slideIn 0.3s ease forwards;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.toast-success.fade-out {
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+.toast-success .icon-check {
+    width: 20px;
+    height: 20px;
+    background: #10B981;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.error-text {
+    color: #ef4444;
+    font-size: 12px;
+    display: block;
+    margin-top: -10px;
+    margin-bottom: 10px;
+    height: 15px;
+    font-weight: 400;
+}
+
+.input.error-border {
+    border-color: #ef4444 !important;
+    background-color: #fff1f0;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

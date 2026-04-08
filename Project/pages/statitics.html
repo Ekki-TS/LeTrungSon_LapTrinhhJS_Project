@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh mục</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/category-manager.css">
+</head>
+
+<body>
+
+    <div class="layout">
+        <div class="sidebar">
+            <div class="logo">
+                <img src="../icons/Ecommerce.png">
+                Ecommerce
+            </div>
+
+            <ul class="menu">
+                <li data-page="statitics.html" class="active">
+                    <img src="../icons/Statistical.png">
+                    Thống kê
+                </li>
+                <li data-page="category-manager.html">
+                    <img src="../icons/danhmucnomark.png" class="icon default">
+                    <img src="../icons/Category.png" class="icon hover">
+                    Danh mục
+                </li>
+                <li data-page="product-manager.html">
+                    <img src="../icons/Icon.png" class="icon default">
+                    <img src="../icons/markicon.png" class="icon hover">
+                    Sản phẩm
+                </li>
+            </ul>
+        </div>
+
+        <main class="main">
+            <div class="header">
+                <div class="header-right">
+                    <img class="img-bell" src="../icons/Notification.png">
+                    <div class="avatar-box">
+                        <img src="../images/avatar.png" class="avatar" id="avatarBtn">
+                        <div class="dropdown" id="dropdownMenu">
+                            <button id="logoutBtn" class="logout-btn">
+                                <img src="../icons/logout.png">
+                                Log out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="topbar">
+                <h2>Thống kê</h2>
+            </div>
+
+            <div id="confirmModal" class="modal-overlay">
+                <div class="modal" style="width:400px;text-align:center">
+                    <div id="confirmIcon"></div>
+                    <h3 id="confirmTitle"></h3>
+                    <p id="confirmMessage" style="margin:10px 0 20px"></p>
+
+                    <div style="display:flex;justify-content:center;gap:10px">
+                        <button id="btnConfirmCancel" class="btn cancel">Hủy</button>
+                        <button id="btnConfirmOk" class="btn primary">Đồng ý</button>
+                    </div>
+                </div>
+            </div>
+</body>
+<script>
+    // ================= NAVIGATION =================
+    document.querySelectorAll(".menu li").forEach(item => {
+        item.onclick = () => {
+            const page = item.getAttribute("data-page");
+            if (page) {
+                window.location.href = page;
+            }
+        };
+    });
+
+    // ================= DROPDOWN AVATAR =================
+    const avatarBtn = document.getElementById("avatarBtn");
+    const dropdownMenu = document.getElementById("dropdownMenu");
+
+    if (avatarBtn && dropdownMenu) {
+        avatarBtn.onclick = (e) => {
+            e.stopPropagation();
+            dropdownMenu.classList.toggle("show");
+        };
+
+        document.onclick = () => {
+            dropdownMenu.classList.remove("show");
+        };
+
+        dropdownMenu.onclick = (e) => {
+            e.stopPropagation();
+        };
+    }
+
+    // ================= CONFIRM =================
+    function customConfirm({ title, message, onConfirm }) {
+        document.getElementById("confirmTitle").innerText = title;
+        document.getElementById("confirmMessage").innerText = message;
+
+        const modal = document.getElementById("confirmModal");
+        modal.style.display = "flex";
+
+        document.getElementById("btnConfirmOk").onclick = () => {
+            onConfirm();
+            modal.style.display = "none";
+        };
+
+        document.getElementById("btnConfirmCancel").onclick = () => {
+            modal.style.display = "none";
+        };
+    }
+
+    // ================= LOGOUT =================
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    if (logoutBtn) {
+        logoutBtn.onclick = () => {
+            customConfirm({
+                title: "Đăng xuất",
+                message: "Bạn có chắc muốn thoát?",
+                onConfirm: () => {
+                    localStorage.removeItem("user");
+                    window.location.href = "../login/login.html";
+                }
+            });
+        };
+    }
+</script>
+
+</html>

@@ -1,0 +1,1043 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #fff;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 240px;
+    background: #F6F8F9;
+    padding: 20px;
+    border-right: 1px solid #eee;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    font-size: 18px;
+}
+
+.logo img {
+    width: 20px;
+}
+
+.menu {
+    list-style: none;
+}
+
+.menu li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.menu li:hover {
+    background: #e6f0ff;
+    color: #2f6fed;
+}
+
+.menu li.active {
+    background: #D7EDFF;
+    color: #0E73F6;
+}
+
+.icon {
+    width: 18px;
+}
+
+.menu .hover {
+    display: none;
+}
+
+.menu li:hover .default {
+    display: none;
+}
+
+.menu li:hover .hover {
+    display: inline;
+}
+
+/* HEADER & MAIN */
+.main {
+    flex: 1;
+    padding: 20px 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.img-bell {
+    width: 16px;
+}
+
+.avatar-box {
+    position: relative;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.divider {
+    height: 1px;
+    background: #E5E9EB;
+    margin: 0 -30px 20px -30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* DROPDOWN LOGOUT */
+.dropdown {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    width: 240px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px 0;
+    display: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.dropdown.show {
+    display: block !important;
+}
+
+.logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    background: transparent;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.logout-btn:hover {
+    background: #f5f5f5;
+}
+
+/* BUTTONS */
+.btn {
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 10px 16px;
+    border: none;
+    transition: 0.2s;
+    font-size: 14px;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn.primary {
+    background: #007AFF;
+    color: #fff;
+}
+
+.btn.danger {
+    background: #DC2626;
+    color: white;
+}
+
+.btn.cancel {
+    border: 1px solid #E4E4E7;
+    background: #fff;
+    color: black;
+}
+
+/* FILTER & SEARCH */
+.filter {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.filter select {
+    height: 36px;
+    padding: 0 40px 0 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: #fff url("../icons/downselect.png") no-repeat right 10px center;
+    background-size: 10px 6px;
+    font-size: 14px;
+    cursor: pointer;
+    appearance: none;
+}
+
+.search-box {
+    position: relative;
+}
+
+.filter input {
+    height: 36px;
+    padding: 0 35px 0 12px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    width: 260px;
+    font-size: 14px;
+}
+
+.search-box img {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    opacity: 0.6;
+}
+
+.filter select:focus,
+.filter input:focus {
+    outline: none;
+    border-color: #007AFF;
+}
+
+/* TABLE */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table thead {
+    background: #F9FAFB;
+}
+
+.table th,
+.table td {
+    padding: 16px;
+    font-size: 14px;
+}
+
+.table th {
+    color: #667085;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid #EAECF0;
+}
+
+.table tbody tr:hover {
+    background: #f9fafb;
+}
+
+.th-content {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.sort-icon {
+    width: 10px;
+    opacity: 0.6;
+    transition: 0.2s;
+}
+
+th.active .sort-icon {
+    transform: rotate(180deg);
+    opacity: 1;
+}
+
+.actions img {
+    width: 32px;
+    height: 32px;
+    margin-left: 6px;
+    cursor: pointer;
+}
+
+/* STATUS BADGES */
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status-group {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    height: 35px;
+    /* Khớp chiều cao với các ô input khác */
+}
+
+.status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.status.active {
+    background: #ECFDF3;
+    color: #027A48;
+}
+
+.status.active::before {
+    background: #12B76A;
+}
+
+.status.stop {
+    background: #FEF2F2;
+    color: #B91C1C;
+}
+
+.status.stop::before {
+    background: #EF4444;
+}
+
+/* PAGINATION */
+.pagination {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.page-btn,
+.page-arrow {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #E4E7EB;
+    background: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4B5563;
+    transition: 0.2s;
+}
+
+.page-btn:hover,
+.page-arrow:hover:not(:disabled) {
+    background: #007AFF;
+    color: #fff;
+    border-color: #007AFF;
+}
+
+.page-btn.active {
+    background: #007AFF;
+    color: #fff;
+    border-color: #007AFF;
+}
+
+.page-arrow:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* MODALS */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.modal {
+    width: 700px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.close {
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.modal-body {
+    overflow-y: auto;
+    /* Cho phép cuộn nếu nội dung bên trong quá dài */
+    margin-top: 15px;
+    max-height: 60vh;
+    max-width: 720px;
+}
+
+.modal-body label {
+    color: #344054;
+    margin-top: 12px;
+    font-weight: 500;
+    display: block;
+}
+
+.input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #D0D5DD;
+    border-radius: 6px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #007AFF;
+}
+
+.radio-group {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    margin: 10px 0 20px;
+}
+
+.custom-radio {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.custom-radio input {
+    display: none;
+}
+
+.checkmark {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #D0D5DD;
+    border-radius: 50%;
+    position: relative;
+    display: inline-block;
+}
+
+.custom-radio input:checked+.checkmark {
+    background: #1677FF;
+    border-color: #1677FF;
+}
+
+.custom-radio input:checked+.checkmark::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: url("../icons/check.png") no-repeat center;
+    background-size: contain;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.modal-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
+
+/* ================= TOAST NOTIFICATION (Code của bạn + bổ sung) ================= */
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.toast-success {
+    background: #2D3748;
+    color: white;
+    padding: 16px 24px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin-bottom: 10px;
+    animation: slideIn 0.3s ease forwards;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    font-family: sans-serif;
+}
+
+.toast-success.fade-out {
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+.toast-success .icon-check {
+    width: 20px;
+    height: 20px;
+    background: #10B981;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ================= MODAL CONFIRM (CHUẨN GIỐNG CATEGORY) ================= */
+
+#confirmModal .modal {
+    width: 440px;
+    padding: 32px;
+    text-align: center;
+    border-radius: 12px;
+    background: #fff;
+}
+
+/* Icon */
+#confirmIcon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    background: #FEF2F2;
+    color: #EF4444;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Title */
+#confirmTitle {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #111827;
+}
+
+/* Message */
+#confirmMessage {
+    font-size: 16px;
+    color: #6B7280;
+    margin-bottom: 28px;
+}
+
+/* Footer */
+#confirmModal .modal-footer {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    border-top: none;
+}
+
+/* Buttons */
+#confirmModal .btn {
+    width: 110px;
+    padding: 10px 0;
+    border-radius: 8px;
+}
+
+/* Cancel */
+.btn-cancel {
+    background: #fff;
+    border: 1px solid #ddd;
+}
+
+.btn-cancel:hover {
+    background: #F9FAFB;
+}
+
+/* Danger */
+.btn-danger {
+    background: #DC2626;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #B91C1C;
+}
+
+/* ================= MODAL & POPUP ================= */
+/* Lớp phủ mờ toàn màn hình */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+/* Nội dung Modal */
+.modal-content {
+    background: #fff;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 650px;
+    /* Độ rộng tối đa cho form cập nhật */
+    max-height: 90vh;
+    /* Không cao quá màn hình */
+    padding: 24px;
+    position: relative;
+
+    /* Đảm bảo không bị lệch do margin */
+    margin: auto;
+}
+
+/* Modal xác nhận nhỏ (Đăng xuất/Xóa) */
+.modal-confirm {
+    max-width: 100px;
+    /* Thu nhỏ lại cho giống ảnh của bạn */
+    text-align: center;
+}
+
+.modal-lg {
+    width: 750px;
+    max-width: 95%;
+    max-height: 95vh;
+    border-radius: 16px;
+    /* Bo góc mềm mại hơn */
+}
+
+/* Modal Xác nhận xóa - Thu nhỏ từ 400px xuống 320px để trông gọn hơn */
+.modal-sm {
+    width: 320px;
+    max-width: 90%;
+    padding: 10px;
+}
+
+.modal-sm h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+@keyframes scaleUp {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.close-btn {
+    font-size: 24px;
+    cursor: pointer;
+    color: #888;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.modal-footer {
+    padding: 16px 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    border-top: 1px solid #eee;
+}
+
+.modal-footer.justify-center {
+    justify-content: center;
+}
+
+/* Form Elements */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px 24px;
+    padding: 8px 12px;
+    /* Giảm padding một chút */
+    font-size: 13.5px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.required {
+    color: #dc3545;
+}
+
+textarea.form-control {
+    resize: none;
+    height: 80px;
+}
+
+.form-control {
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s;
+    font-family: inherit;
+    padding: 7px 10px;
+    /* Thu nhỏ độ dày ô nhập */
+    font-size: 13px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+}
+
+.form-control.is-invalid {
+    border-color: #dc3545;
+}
+
+.error-text {
+    font-size: 12px;
+    color: #dc3545;
+}
+
+.radio-group {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    height: 40px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+}
+
+.btn-primary {
+    background: #0d6efd;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #0b5ed7;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #bb2d3b;
+}
+
+.btn-outline {
+    background: white;
+    border: 1px solid #d1d5db;
+    color: #333;
+}
+
+.btn-outline:hover {
+    background: #f8f9fa;
+}
+
+/* Utilities */
+.text-center {
+    text-align: center;
+}
+
+.warning-icon {
+    width: 60px;
+    height: 60px;
+    background: #ffe5e5;
+    color: #dc3545;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 auto 16px auto;
+}
+
+/* ---- GIỮ NGUYÊN TOÀN BỘ CSS CỦA CATEGORY-MANAGER.CSS ---- */
+/* Copy phần code cũ ở trên kia và dán vào đây, sau đó thêm phần bên dưới: */
+
+/* ================= CSS MỚI CHO FORM SẢN PHẨM ================= */
+
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* Chia đôi hàng */
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.form-row-triple {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.form-row.col-3 .form-group {
+    flex: 1;
+    /* Chia đều 3 cột cho hàng: Số lượng, Giá, Giảm giá */
+}
+
+.form-group label {
+    color: #344054;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.required {
+    color: #EF4444;
+}
+
+.form-group .input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #D0D5DD;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: 0.2s;
+    margin: 0;
+    /* Reset margin cũ */
+}
+
+.form-group .input:focus {
+    outline: none;
+    border-color: #007AFF;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+}
+
+.form-group textarea.input {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Tùy chỉnh Select Input */
+.form-group select.input {
+    appearance: none;
+    background: #fff url("../icons/downselect.png") no-repeat right 12px center;
+    background-size: 10px 6px;
+    cursor: pointer;
+}
+
+/* Định dạng số */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    opacity: 1;
+}
+
+/* ===== LOGOUT MODAL STYLE ===== */
+.confirm-logout {
+    width: 420px;
+    padding: 28px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.confirm-logout h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.confirm-logout p {
+    font-size: 15px;
+    color: #6B7280;
+    margin-bottom: 25px;
+}
+
+.confirm-logout .modal-footer {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    border-top: none;
+}
+
+/* nút hủy */
+.btn-cancel {
+    background: #f3f4f6;
+    border: 1px solid #ddd;
+    color: #333;
+}
+
+.btn-cancel:hover {
+    background: #e5e7eb;
+}
+
+/* nút đồng ý */
+.btn.primary {
+    background: #1677FF;
+    color: white;
+}
+
+.btn.primary:hover {
+    background: #0f5ed7;
+}
+
+.modal-danger #confirmIcon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    background: #FEF2F2;
+    color: #EF4444;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.modal-danger #confirmIcon::before {
+    content: "!";
+}
+
+/* ===== LOGOUT (XANH - NHẸ) ===== */
+.modal-default #confirmIcon {
+    display: none;
+}
+
+.modal-default #btnConfirmOk {
+    background: #1677FF;
+    color: #fff;
+}
+
+.modal-default #btnConfirmOk:hover {
+    background: #0f5ed7;
+}
+
+/* ===== DELETE (ĐỎ - NGUY HIỂM) ===== */
+.modal-danger #confirmIcon {
+    display: flex;
+    background: #FEF2F2;
+    color: #EF4444;
+}
+
+.modal-danger #confirmIcon::before {
+    content: "!";
+}
+
+.modal-danger #btnConfirmOk {
+    background: #DC2626;
+    color: #fff;
+}
+
+.modal-danger #btnConfirmOk:hover {
+    background: #B91C1C;
+}
